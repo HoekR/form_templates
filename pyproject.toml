@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "form_templates"
+version = "0.1.0"
+description = "DH pipeline with manifest-based data paths"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pandas>=3.0",
+    "pyarrow>=24.0",
+    "tomli-w>=1.0",
+    "openpyxl>=3.1.2",
+    "ipykernel",
+    "opencv-python>=4.8.0",
+    "numpy>=1.26.0",
+    "pillow>=10.0.0",
+    "opencv-python-headless>=5.0.0.93",
+    "torch>=2.14.0",
+    "transformers>=4.45,<5",
+    "accelerate>=1.14.0",
+    "sentencepiece>=0.2.2",
+    "tiktoken>=0.14.0",
+    "tokenizers>=0.20,<0.22",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["data_io", "tests"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]

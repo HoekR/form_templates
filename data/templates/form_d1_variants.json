@@ -1,0 +1,27 @@
+{
+  "template_family": "form_d1",
+  "variants": {
+    "Model 56": {
+      "template": "data/templates/form_d1_model_56.json",
+      "status": "reviewed_candidate",
+      "model_number": "Model 56",
+      "pages": {
+        "D1-1": "reviewed_candidate",
+        "D1-2": "pending_variant_review",
+        "variant_selection_source": "D1-1.model_number"
+      }
+    },
+    "Model 51": {
+      "template": "data/templates/form_d1_model_51.json",
+      "status": "provisional_inherited_from_model_56",
+      "model_number": "27940-'51",
+      "alignment_anchor": "model_number_footer",
+      "review_required": true,
+      "pages": {
+        "D1-1": "provisional_inherited_from_model_56",
+        "D1-2": "pending_variant_review",
+        "variant_selection_source": "D1-1.model_number"
+      }
+    }
+  }
+}

@@ -1,0 +1,162 @@
+# Machine-specific: copy to data_manifest.toml and edit tier roots.
+# LLM agents: add [datasets.<name>] BEFORE referencing logical_name in code.
+
+# -----------------------------------------------------------------------------
+# Policy metadata (optional)
+# -----------------------------------------------------------------------------
+[manifest]
+version = "1.0.0"
+project = "form_templates"
+last_updated = "2026-07-07"
+
+# -----------------------------------------------------------------------------
+# Environment base directories (optional)
+# -----------------------------------------------------------------------------
+# If your manifest omits `[tiers.*]`, `data_io` can derive tier roots from
+# `environments.<DATA_ENV>.base_dir`.
+#
+# Switch with:
+#   export DATA_ENV=local
+#   export DATA_ENV=researchcloud
+[environments.local]
+base_dir = "~/develop/form_templates/data"
+
+[environments.researchcloud]
+base_dir = "/mnt/shared/data"
+
+[phases]
+explore = "jsonl, pkl, xlsx, ad-hoc notebooks"
+semi = "jsonl, markdown+yaml frontmatter"
+frozen = "parquet (duckdb-queryable)"
+
+[tiers.hot]
+root = "/Users/you/develop"
+mount_check = ""
+
+[tiers.warm]
+root = "/Volumes/your-warm-drive"
+mount_check = "/Volumes/your-warm-drive"
+
+[tiers.scratch]
+root = "/Volumes/your-scratch-drive/scratch"
+mount_check = "/Volumes/your-scratch-drive"
+# Laptop fallback when the drive is unplugged: override in data_manifest.local.toml → root = "./output"
+
+[tiers.cold]
+root = "/Volumes/your-cold-archive"
+mount_check = "/Volumes/your-cold-archive"
+
+# --- datasets: one block per logical name ---
+
+[datasets.source_pdf_pages_png]
+tier = "warm"
+path = "NAMA-dossiers/nama_harvested_202501/a2478/pdf_pages_png"
+phase = "explore"
+description = "Harvested PNG pages of NAMA a2478 dossiers"
+parent = ""
+
+[datasets.predictions_tsv]
+tier = "hot"
+path = "~/Downloads/predictions-efficient_sequence_multimodal_all-849_dossiers.tsv"
+phase = "explore"
+description = "Multimodal layout and document type sequence predictions for 849 dossiers"
+parent = ""
+derived_from_dataset = "ground_truth_selection"
+
+[datasets.ground_truth_selection]
+tier = "scratch"
+path = "ground_truth_selection.jsonl"
+phase = "semi"
+description = "Selection metadata for annotated ground truth D.1 form samples"
+parent = "predictions_tsv"
+
+[datasets.ground_truth_images]
+tier = "hot"
+path = "data/ground_truth/images"
+phase = "explore"
+description = "Directory of symlinked ground truth form images for annotation tools"
+parent = "source_pdf_pages_png"
+
+[datasets.labelstudio_output]
+tier = "hot"
+path = "data/labelstudio_output.json"
+phase = "explore"
+description = "Exported Label Studio annotations JSON"
+parent = "ground_truth_images"
+
+[datasets.yolo_output_zip]
+tier = "hot"
+path = "data/yolo_output.zip"
+phase = "explore"
+description = "Derived YOLO-format annotation export from Label Studio"
+parent = "labelstudio_output"
+
+[datasets.master_templates]
+tier = "hot"
+path = "data/templates"
+phase = "explore"
+description = "Canonical Master Template JSON definitions"
+parent = "labelstudio_output"
+
+[datasets.aligned_images]
+tier = "scratch"
+path = "aligned"
+phase = "semi"
+description = "Scans aligned and warped onto master template canvas"
+parent = "ground_truth_images"
+
+[datasets.subtracted_images]
+tier = "scratch"
+path = "subtracted"
+phase = "semi"
+description = "Scans after template line and text subtraction (ink-only)"
+parent = "aligned_images"
+
+[datasets.alignment_metrics]
+tier = "scratch"
+path = "alignment_metrics.jsonl"
+phase = "semi"
+description = "Evaluation and alignment metrics sidecar for aligned and subtracted scans"
+parent = "aligned_images"
+
+[datasets.cropped_fields]
+tier = "scratch"
+path = "cropped_fields"
+phase = "semi"
+description = "Cleanly cropped handwriting snippets for HTR ground truth / inference"
+parent = "subtracted_images"
+
+[datasets.raw_scans]
+tier = "warm"
+path = "datasets/raw_scans"
+phase = "explore"
+description = "Raw form scans (PDFs, TIFFs, images)"
+parent = ""
+
+[datasets.form_images]
+tier = "warm"
+path = "datasets/form_images"
+phase = "explore"
+description = "Converted 300 DPI PNG images for annotation and training"
+parent = "raw_scans"
+
+[datasets.yolo_dataset]
+tier = "warm"
+path = "datasets/yolo_dataset"
+phase = "explore"
+description = "YOLO-format training dataset with train/val splits and data.yaml"
+parent = "form_images"
+
+[datasets.yolo_runs]
+tier = "scratch"
+path = "runs/form_detector"
+phase = "semi"
+description = "YOLO training checkpoints, weights (best.pt), and evaluation plots"
+parent = "yolo_dataset"
+
+[datasets.cropped_blocks]
+tier = "scratch"
+path = "cropped_blocks"
+phase = "semi"
+description = "Cropped question block image snippets and coordinate records"
+parent = "yolo_runs"

@@ -1,0 +1,618 @@
+{
+  "template_id": "form_d1_canonical",
+  "version": "1.0_step5_reviewed",
+  "pages": {
+    "D1-1": [
+      {
+        "field_id": "christian_name_voornaamen",
+        "label": "christian_name_voornaamen",
+        "bbox_px": {
+          "x": 797,
+          "y": 245,
+          "w": 237,
+          "h": 31
+        },
+        "merge_group": "D1-1_MERGE_14",
+        "position_order": 18.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.7506,
+          "mean_iou": 0.5862,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "1"
+      },
+      {
+        "field_id": "1_name_in_full_in_block_capitals_naam_voluit_in_hoofdletters",
+        "label": "1_name_in_full_in_block_capitals_naam_voluit_in_hoofdletters",
+        "bbox_px": {
+          "x": 168,
+          "y": 241,
+          "w": 194,
+          "h": 35
+        },
+        "merge_group": "D1-1_MERGE_11",
+        "position_order": 18.5,
+        "confidence_metrics": {
+          "sample_count": 2,
+          "mean_merge_score": 0.6026,
+          "mean_iou": 0.6047,
+          "flags": [
+            "conflicting_slug",
+            "low_votes"
+          ]
+        },
+        "display_label": "2"
+      },
+      {
+        "field_id": "surname_achternaam",
+        "label": "surname_achternaam",
+        "bbox_px": {
+          "x": 512,
+          "y": 250,
+          "w": 165,
+          "h": 22
+        },
+        "merge_group": "D1-1_MERGE_9",
+        "position_order": 19.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6376,
+          "mean_iou": 0.5039,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "3"
+      },
+      {
+        "field_id": "christian_name_voornamen",
+        "label": "christian_name_voornamen",
+        "bbox_px": {
+          "x": 814,
+          "y": 268,
+          "w": 243,
+          "h": 22
+        },
+        "merge_group": "D1-1_MERGE_28",
+        "position_order": 52.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.7106,
+          "mean_iou": 0.6574,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "4"
+      },
+      {
+        "field_id": "surname_achternaam",
+        "label": "surname_achternaam",
+        "bbox_px": {
+          "x": 566,
+          "y": 264,
+          "w": 168,
+          "h": 41
+        },
+        "merge_group": "D1-1_MERGE_22",
+        "position_order": 60.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.656,
+          "mean_iou": 0.4751,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "5"
+      },
+      {
+        "field_id": "2_full_postal_address_adres_voluit_in_hoofdietters",
+        "label": "2_full_postal_address_adres_voluit_in_hoofdietters",
+        "bbox_px": {
+          "x": 44,
+          "y": 295,
+          "w": 241,
+          "h": 55
+        },
+        "merge_group": "D1-1_MERGE_39",
+        "position_order": 86.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.7142,
+          "mean_iou": 0.7215,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "6"
+      },
+      {
+        "field_id": "3_date_of_birth_geboortedatum",
+        "label": "3_date_of_birth_geboortedatum",
+        "bbox_px": {
+          "x": 190,
+          "y": 348,
+          "w": 101,
+          "h": 33
+        },
+        "merge_group": "D1-1_MERGE_52",
+        "position_order": 121.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.694,
+          "mean_iou": 0.5521,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "7"
+      },
+      {
+        "field_id": "6a_proposed_occupation_in_australia",
+        "label": "6a_proposed_occupation_in_australia",
+        "bbox_px": {
+          "x": 581,
+          "y": 393,
+          "w": 284,
+          "h": 28
+        },
+        "merge_group": "D1-1_MERGE_67",
+        "position_order": 159.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6703,
+          "mean_iou": 0.6534,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "8"
+      },
+      {
+        "field_id": "4_sex_geslacht",
+        "label": "4_sex_geslacht",
+        "bbox_px": {
+          "x": 656,
+          "y": 395,
+          "w": 109,
+          "h": 34
+        },
+        "merge_group": "D1-1_MERGE_73",
+        "position_order": 163.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.0,
+          "mean_iou": 0.0,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "9"
+      },
+      {
+        "field_id": "5_country_and_place_of_birt_geboorteland_en_plaats",
+        "label": "5_country_and_place_of_birt_geboorteland_en_plaats",
+        "bbox_px": {
+          "x": 173,
+          "y": 395,
+          "w": 213,
+          "h": 49
+        },
+        "merge_group": "D1-1_MERGE_72",
+        "position_order": 166.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.8181,
+          "mean_iou": 0.7285,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "10"
+      },
+      {
+        "field_id": "6_occupation_beroep",
+        "label": "6_occupation_beroep",
+        "bbox_px": {
+          "x": 190,
+          "y": 436,
+          "w": 96,
+          "h": 31
+        },
+        "merge_group": "D1-1_MERGE_86",
+        "position_order": 198.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6874,
+          "mean_iou": 0.593,
+          "flags": [
+            "conflicting_slug"
+          ]
+        },
+        "display_label": "11"
+      },
+      {
+        "field_id": "6_occupation_beroep",
+        "label": "6_occupation_beroep",
+        "bbox_px": {
+          "x": 39,
+          "y": 450,
+          "w": 136,
+          "h": 42
+        },
+        "merge_group": "D1-1_MERGE_96",
+        "position_order": 214.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.839,
+          "mean_iou": 0.8076,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "12"
+      },
+      {
+        "field_id": "8_religion_answer_to_this_question_is_optional_godsdienst_fac_in_te_vullen",
+        "label": "8_religion_answer_to_this_question_is_optional_godsdienst_fac_in_te_vullen",
+        "bbox_px": {
+          "x": 675,
+          "y": 477,
+          "w": 279,
+          "h": 50
+        },
+        "merge_group": "D1-1_MERGE_108",
+        "position_order": 248.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6611,
+          "mean_iou": 0.69,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "13"
+      },
+      {
+        "field_id": "7_nationality",
+        "label": "7_nationality",
+        "bbox_px": {
+          "x": 168,
+          "y": 487,
+          "w": 121,
+          "h": 36
+        },
+        "merge_group": "D1-1_MERGE_111",
+        "position_order": 254.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6644,
+          "mean_iou": 0.5954,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "14"
+      },
+      {
+        "field_id": "9a_date_of_marriage_huwelijksdatum",
+        "label": "9a_date_of_marriage_huwelijksdatum",
+        "bbox_px": {
+          "x": 590,
+          "y": 504,
+          "w": 133,
+          "h": 43
+        },
+        "merge_group": "D1-1_MERGE_122",
+        "position_order": 272.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.0,
+          "mean_iou": 0.0,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "15"
+      },
+      {
+        "field_id": "9_are_you_married_or_single_beat_u_gehuwd_of_ongehuwd",
+        "label": "9_are_you_married_or_single_beat_u_gehuwd_of_ongehuwd",
+        "bbox_px": {
+          "x": 168,
+          "y": 508,
+          "w": 219,
+          "h": 35
+        },
+        "merge_group": "D1-1_MERGE_115",
+        "position_order": 273.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.5544,
+          "mean_iou": 0.3959,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "16"
+      },
+      {
+        "field_id": "9b_are_you_widowed_divorced_or_separated_bent_u_weduwnaar_weduwe_gescheiden_of_leeft_u_blijvend_gescheiden_van_uw_echtgenoot",
+        "label": "9b_are_you_widowed_divorced_or_separated_bent_u_weduwnaar_weduwe_gescheiden_of_leeft_u_blijvend_gescheiden_van_uw_echtgenoot",
+        "bbox_px": {
+          "x": 173,
+          "y": 512,
+          "w": 464,
+          "h": 33
+        },
+        "merge_group": "D1-1_MERGE_117",
+        "position_order": 276.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.5541,
+          "mean_iou": 0.4529,
+          "flags": [
+            "conflicting_slug"
+          ]
+        },
+        "display_label": "17"
+      },
+      {
+        "field_id": "9b_are_you_widowed_divorced_or_separated_bent_u_weduwnaar_weduwe_gescheiden_of_leeft_u_blijvend_gescheiden_van_uw_echtgenoot",
+        "label": "9b_are_you_widowed_divorced_or_separated_bent_u_weduwnaar_weduwe_gescheiden_of_leeft_u_blijvend_gescheiden_van_uw_echtgenoot",
+        "bbox_px": {
+          "x": 165,
+          "y": 569,
+          "w": 493,
+          "h": 41
+        },
+        "merge_group": "D1-1_MERGE_141",
+        "position_order": 325.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6483,
+          "mean_iou": 0.6359,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "18"
+      },
+      {
+        "field_id": "13_are_you_fully_of_european_origin_bent_u_geheel_van_europese_afkomst",
+        "label": "13_are_you_fully_of_european_origin_bent_u_geheel_van_europese_afkomst",
+        "bbox_px": {
+          "x": 184,
+          "y": 605,
+          "w": 245,
+          "h": 43
+        },
+        "merge_group": "D1-1_MERGE_154",
+        "position_order": 349.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.0,
+          "mean_iou": 0.0,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "19"
+      },
+      {
+        "field_id": "10_is_alimony_payable_by_you_or_by_one_of_your_dependants_rusten_er_op_u_of_op_een_uwer_gezinsleden_alimentatie_verplichtingen",
+        "label": "10_is_alimony_payable_by_you_or_by_one_of_your_dependants_rusten_er_op_u_of_op_een_uwer_gezinsleden_alimentatie_verplichtingen",
+        "bbox_px": {
+          "x": 179,
+          "y": 619,
+          "w": 411,
+          "h": 37
+        },
+        "merge_group": "D1-1_MERGE_156",
+        "position_order": 359.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.8409,
+          "mean_iou": 0.7163,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "20"
+      },
+      {
+        "field_id": "14_country_of_birth_and_nationality_of_parents_geboorteland_en_nationalitet_van_ouders_father_vader_mother_mother",
+        "label": "14_country_of_birth_and_nationality_of_parents_geboorteland_en_nationalitet_van_ouders_father_vader_mother_mother",
+        "bbox_px": {
+          "x": 187,
+          "y": 692,
+          "w": 290,
+          "h": 60
+        },
+        "merge_group": "D1-1_MERGE_180",
+        "position_order": 426.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.5586,
+          "mean_iou": 0.4909,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "21"
+      },
+      {
+        "field_id": "12_are_you_permanent_resident_of_the_netherlands_bent_u_biijvend_in_nederland_geweest",
+        "label": "12_are_you_permanent_resident_of_the_netherlands_bent_u_biijvend_in_nederland_geweest",
+        "bbox_px": {
+          "x": 161,
+          "y": 713,
+          "w": 389,
+          "h": 34
+        },
+        "merge_group": "D1-1_MERGE_181",
+        "position_order": 431.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.7418,
+          "mean_iou": 0.6532,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "22"
+      },
+      {
+        "field_id": "11_give_particulars_of_war_service_or_resistance_work_if_any_geef_bijzonderheden_omtrent_militaire_dienst_of_ondergrondsverzetswerk_indien_verricht",
+        "label": "11_give_particulars_of_war_service_or_resistance_work_if_any_geef_bijzonderheden_omtrent_militaire_dienst_of_ondergrondsverzetswerk_indien_verricht",
+        "bbox_px": {
+          "x": 94,
+          "y": 673,
+          "w": 602,
+          "h": 40
+        },
+        "merge_group": "D1-1_MERGE_185",
+        "position_order": 436.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.0,
+          "mean_iou": 0.0,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "23"
+      },
+      {
+        "field_id": "15_particulars_of_dependants_bijzonderheden_van_uw_gezinsleden_en_andere_van_u_afhankelijken",
+        "label": "15_particulars_of_dependants_bijzonderheden_van_uw_gezinsleden_en_andere_van_u_afhankelijken",
+        "bbox_px": {
+          "x": 54,
+          "y": 974,
+          "w": 441,
+          "h": 40
+        },
+        "merge_group": "D1-1_MERGE_226",
+        "position_order": 508.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.9235,
+          "mean_iou": 0.8596,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "24"
+      },
+      {
+        "field_id": "19_how_much_will_you_be_able_to_pay_towards_your_passage_to_australia_hoeveel_kunt_u_bijdragen_in_de_kosten_van_de_overtocht",
+        "label": "19_how_much_will_you_be_able_to_pay_towards_your_passage_to_australia_hoeveel_kunt_u_bijdragen_in_de_kosten_van_de_overtocht",
+        "bbox_px": {
+          "x": 182,
+          "y": 1177,
+          "w": 448,
+          "h": 31
+        },
+        "merge_group": "D1-1_MERGE_254",
+        "position_order": 559.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6402,
+          "mean_iou": 0.7376,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "25"
+      },
+      {
+        "field_id": "16_name_addres_and_relationship_of_next_of_kin_remaining_in_the_netherlands_neam_en_volledig_adres_van_uw_maste_boedverwint_in_nederland",
+        "label": "16_name_addres_and_relationship_of_next_of_kin_remaining_in_the_netherlands_neam_en_volledig_adres_van_uw_maste_boedverwint_in_nederland",
+        "bbox_px": {
+          "x": 159,
+          "y": 1195,
+          "w": 566,
+          "h": 48
+        },
+        "merge_group": "D1-1_MERGE_259",
+        "position_order": 564.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.5804,
+          "mean_iou": 0.6049,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "26"
+      },
+      {
+        "field_id": "17_have_you_any_relatives_or_friends_in_australia_if_so_state_relationship_name_and_address_hebt_u_relaties_of_vrlenden_in_australie_zo_ja_vermeld_dan_familiebetrekking_naam_en_adres",
+        "label": "17_have_you_any_relatives_or_friends_in_australia_if_so_state_relationship_name_and_address_hebt_u_relaties_of_vrlenden_in_australie_zo_ja_vermeld_dan_familiebetrekking_naam_en_adres",
+        "bbox_px": {
+          "x": 170,
+          "y": 1368,
+          "w": 366,
+          "h": 74
+        },
+        "merge_group": "D1-1_MERGE_273",
+        "position_order": 592.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.7893,
+          "mean_iou": 0.6863,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "27"
+      },
+      {
+        "field_id": "20_approximately_how_much_capital_will_you_have_for_transfer_to_australia_after_paying_passage_money_na_betaling_van_uw_passage_over_welk_bedrag_zult_u_dan_nog_ongeveer_beschikken_voor_overmaking_naar_australie",
+        "label": "20_approximately_how_much_capital_will_you_have_for_transfer_to_australia_after_paying_passage_money_na_betaling_van_uw_passage_over_welk_bedrag_zult_u_dan_nog_ongeveer_beschikken_voor_overmaking_naar_australie",
+        "bbox_px": {
+          "x": 177,
+          "y": 1431,
+          "w": 687,
+          "h": 34
+        },
+        "merge_group": "D1-1_MERGE_276",
+        "position_order": 598.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.6068,
+          "mean_iou": 0.5084,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "28"
+      },
+      {
+        "field_id": "18_have_you_any_living_accomodation_available_in_australia_if_so_give_name_and_address_of_the_person_providing_it_beschikt_u_in_australie_over_huisvesting_zo_ja_geef_dan_de_naam_en_adres_van_degene_die_deze_verschaft",
+        "label": "18_have_you_any_living_accomodation_available_in_australia_if_so_give_name_and_address_of_the_person_providing_it_beschikt_u_in_australie_over_huisvesting_zo_ja_geef_dan_de_naam_en_adres_van_degene_die_deze_verschaft",
+        "bbox_px": {
+          "x": 49,
+          "y": 1481,
+          "w": 459,
+          "h": 73
+        },
+        "merge_group": "D1-1_MERGE_281",
+        "position_order": 604.0,
+        "confidence_metrics": {
+          "sample_count": 1,
+          "mean_merge_score": 0.8071,
+          "mean_iou": 0.7572,
+          "flags": [
+            "low_votes"
+          ]
+        },
+        "display_label": "29"
+      }
+    ]
+  }
+}

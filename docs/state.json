@@ -1,0 +1,81 @@
+{
+  "project": "form_templates",
+  "last_updated": "2026-09-14",
+  "active_focus": "Build and review Model 56 / Model 51 template variants before Step 2.",
+  "tasks": [
+    {
+      "id": "S1",
+      "title": "Data ingestion and selection",
+      "status": "done",
+      "notes": "Ground-truth selection and manifest-backed inputs exist."
+    },
+    {
+      "id": "S2",
+      "title": "Alignment and subtraction prototype",
+      "status": "done",
+      "notes": "Alignment metrics and normalized scan outputs exist."
+    },
+    {
+      "id": "S3",
+      "title": "Master template generation",
+      "status": "inprogress",
+      "notes": "Model 56 candidate exists; Model 51 and page2 variants remain under review."
+    },
+    {
+      "id": "S4",
+      "title": "Production pipeline and HTR extraction",
+      "status": "todo",
+      "notes": "Crop-export integration remains."
+    },
+    {
+      "id": "S5",
+      "title": "Field-name OCR and consensus geometry",
+      "status": "inprogress",
+      "notes": "27 retained D1-1 fields; variant-aware geometry is provisional."
+    }
+  ],
+  "metrics": [
+    {
+      "scope": "step5",
+      "name": "reviewed_fields",
+      "label": "Retained D1-1 fields",
+      "value": "27"
+    },
+    {
+      "scope": "step5",
+      "name": "answer_geometry_coverage",
+      "label": "Fields with answer bbox",
+      "value": "24/29"
+    },
+    {
+      "scope": "step5",
+      "name": "answer_candidates",
+      "label": "Explicit answer candidates",
+      "value": "559"
+    },
+    {
+      "scope": "template",
+      "name": "variants",
+      "label": "Template variants",
+      "value": "Model 56 candidate; Model 51 provisional"
+    },
+    {
+      "scope": "template",
+      "name": "page2_status",
+      "label": "D1-2 status",
+      "value": "pending independent review for both variants"
+    }
+  ],
+  "blockers": [
+    "uv run python -m data_io.check currently exits with code 1 and needs diagnosis.",
+    "Five reviewed fields have missing explicit answer evidence."
+    ,"Model 51 needs footer/model-number anchored alignment and variant-specific D1-1 boxes."
+    ,"D1-2 needs independent geometry review; variant is inherited from D1-1 model number."
+  ],
+  "next_actions": [
+    "Review and refine the 27 retained printed-question geometries per model variant.",
+    "Build Model 51-specific D1-1 and D1-2 overlays from model-number-selected sources.",
+    "Review the five fields marked missing_answer_evidence.",
+    "Integrate answer_bbox into the canonical template and HTR crop export."
+  ]
+}
