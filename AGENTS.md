@@ -83,8 +83,9 @@ This file is the **canonical** agent brief. The same non-negotiables are copied 
 |--------|------|
 | Cursor | `.cursor/rules/project-standards.mdc` (`alwaysApply`) |
 | VS Code Copilot | `.github/copilot-instructions.md` |
+| Claude Code | `CLAUDE.md` |
 
-Do not edit those two generated files by hand in a bootstrapped repo unless you keep both in sync. Domain extras go here (and in add-on `.cursor/rules/` + the `## Add-ons` section below).
+Do not edit those generated files by hand in a bootstrapped repo unless you keep all of them in sync. Domain extras go here (and in add-on `.cursor/rules/` + the `## Add-ons` section below).
 
 ## Optional: data_io MCP (Cursor)
 
