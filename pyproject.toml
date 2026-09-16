@@ -24,6 +24,10 @@ dependencies = [
     "sentencepiece>=0.2.2",
     "tiktoken>=0.14.0",
     "tokenizers>=0.20,<0.22",
+    "kraken>=7.1.1",
+    "pytesseract>=0.3.13",
+    "rapidfuzz>=3.14.6",
+    "calamari-ocr>=1.0.5",
 ]
 
 [dependency-groups]

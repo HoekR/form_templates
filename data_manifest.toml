@@ -119,6 +119,13 @@ phase = "semi"
 description = "Evaluation and alignment metrics sidecar for aligned and subtracted scans"
 parent = "aligned_images"
 
+[datasets.labelstudio_preannotations]
+tier = "scratch"
+path = "labelstudio_preannotations.jsonl"
+phase = "semi"
+description = "Label Studio prediction tasks with inverse-projected canonical fields and scan-quality metadata"
+parent = "master_templates"
+
 [datasets.cropped_fields]
 tier = "scratch"
 path = "cropped_fields"
@@ -160,3 +167,52 @@ path = "cropped_blocks"
 phase = "semi"
 description = "Cropped question block image snippets and coordinate records"
 parent = "yolo_runs"
+
+[datasets.model_51_workflow]
+tier = "scratch"
+path = "model_51_workflow.jsonl"
+phase = "semi"
+description = "Explicit Model 51 variant, corner, structural-anchor, and field-selection workflow checks"
+parent = "master_templates"
+
+[datasets.page_dewarp_params]
+tier = "scratch"
+path = "page_dewarp_params.jsonl"
+phase = "semi"
+description = "Per-source-image auto-detected page corners and dewarp homography, reusable to project that scan's ground-truth fields"
+parent = "ground_truth_images"
+
+[datasets.tesseract_field_candidates_raw]
+tier = "scratch"
+path = "tesseract_field_candidates_raw.jsonl"
+phase = "semi"
+description = "POC2 Step 1: word-level Tesseract OCR (text, bbox, confidence) over aligned Model 51 D1-1 scans, raw candidates for Step 2 fuzzy-matching against the Model 56 vocabulary"
+parent = "master_templates"
+
+[datasets.tesseract_field_matches]
+tier = "scratch"
+path = "tesseract_field_matches.jsonl"
+phase = "semi"
+description = "POC2 Step 2: OCR paragraph -> best-matching D1-1 field_id with fuzzy score, unthresholded pending a human similarity-cutoff decision"
+parent = "tesseract_field_candidates_raw"
+
+[datasets.tesseract_field_geometry_consensus]
+tier = "scratch"
+path = "tesseract_field_geometry_consensus.jsonl"
+phase = "semi"
+description = "POC2 Step 3: per-field median printed_question_bbox voted from accepted Step 2 OCR-to-field matches across the 3 confirmed Model 51 scans, candidate geometry for Step 3 (master_template_builder.md) human review"
+parent = "tesseract_field_matches"
+
+[datasets.tesseract_baseline_comparison]
+tier = "scratch"
+path = "tesseract_baseline_comparison.jsonl"
+phase = "semi"
+description = "POC2 Step 4: per-field distance between the Step 3 Tesseract consensus and the existing data/templates/form_d1_model_51.json baseline, flagged where the baseline's own voting sources include confirmed-Model-56 scans"
+parent = "tesseract_field_geometry_consensus"
+
+[datasets.form_variant_classification]
+tier = "scratch"
+path = "form_variant_classification.jsonl"
+phase = "semi"
+description = "POC2: adaptively-located, watermark-excluded Tesseract OCR text from each D1-1 ground-truth scan's model-number footer line, for corpus-wide Model 51/56 variant tallying before OCR-vote field-geometry bootstrap"
+parent = "ground_truth_images"
