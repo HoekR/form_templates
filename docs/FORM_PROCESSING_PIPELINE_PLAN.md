@@ -88,6 +88,172 @@ transcripts. Do not train it from TrOCR, Kraken, or Tesseract outputs: that woul
 pseudo-ground truth and reproduce engine errors. Defer CRNN training until versioned
 crop/transcription pairs and a source-scan-separated held-out evaluation set exist.
 
+### Content-type retag and CER/WER ground-truth baseline (2026-09-16)
+
+Supersedes the earlier "no reviewed ground-truth transcription set is planned" decision
+above: the retag below changed the calculus enough that a small ground-truth set became
+worth building.
+
+`scripts/retag_poc1_content_type.py` retagged the 106-crop benchmark by content type
+(inset dark-pixel fraction, past the ruled table border). Result: only `46/106` crops have
+real content; the other `60/106` are blank/unfilled table cells. On those 60 blanks, TrOCR
+hallucinates plausible-looking words `60/60` of the time; Tesseract is non-empty on `59/60`
+but mostly with short junk characters. This explains much of the reported cross-engine
+disagreement in `docs/poc1_ocr_consensus_report.md`. Output:
+`output/poc1_content_type_tags.jsonl`.
+
+`scripts/measure_poc1_cer_wer.py` then built a first-pass CER/WER baseline against the 46
+`content_type=="typed"` crops, for all three engines already run on this set (TrOCR,
+Kraken, Tesseract -- `output/poc1_model56_dependants_table_extra/
+htr_tesseract_three_scans.jsonl` has all three per crop). Ground truth is a **single-pass
+visual transcription by Claude, not independently human-reviewed** -- treat these numbers
+as a directional baseline, not a validated benchmark. It also caught that the crop-export
+step mis-segments some cells: 2 of the 46 crops span 5-6 table rows instead of one cell
+(207x126px and 309x152px vs ~30px tall for a normal single-line crop), and all three
+engines produce near-garbage output on them, which is a crop-boundary bug, not a
+recognition failure.
+
+Result, split into two questions because they measure different things:
+
+- **Recognition accuracy** (32/46 crops with real legible text): TrOCR mean CER `0.492`
+  (`0.419` case-insensitive), mean WER `0.849`. Kraken mean CER `0.350` (case-insensitive
+  same, no case errors), mean WER `0.469`. Tesseract mean CER `0.445` (`0.441`
+  case-insensitive), mean WER `0.578`. Kraken clearly outperforms both TrOCR and Tesseract
+  on this sample -- consistent with the model/task mismatch finding: `trocr-base-handwritten`
+  is trained only on cursive handwriting, and this entire benchmark turned out to be
+  typewritten content.
+- **False-positive rate on blank cells** (14/46 crops with no real content): TrOCR emits
+  non-empty text on `14/14`; Tesseract on `13/14`; Kraken on `8/14`. Kraken is the only
+  engine that mostly recognizes "nothing here" correctly; both TrOCR and Tesseract
+  fabricate content on nearly every blank cell (Tesseract's false positives are usually
+  short junk characters rather than fabricated words, so they're easier to filter, but the
+  raw rate is still high).
+
+Net: on this typewritten sample, **Kraken (with the medium PP-OCRv6 checkpoint already in
+use) is the better default over `trocr-base-handwritten`**, on both accuracy and
+hallucination rate. This doesn't settle the choice for genuinely handwritten content, which
+hasn't been measured yet -- TrOCR's handwriting-specific training may still earn it back
+there.
+
+**Tried `microsoft/trocr-base-printed` as a same-pipeline swap (2026-09-16):**
+`scripts/bbox_crops_trocr.py` already takes `--model` as a flag, so this was a zero-code-change
+test: `uv run python scripts/bbox_crops_trocr.py --crops-jsonl
+output/poc1_typed_crops_for_printed_trocr.jsonl --out
+output/poc1_typed_crops_trocr_printed.jsonl --model microsoft/trocr-base-printed`. Result did
+**not** confirm the "just swap the checkpoint" hypothesis: mean CER `0.811` (worse than
+base-handwritten's `0.492`), mean WER `0.859` (about the same as `0.849`). Most of the raw CER
+regression is a formatting artifact, not a recognition failure -- `trocr-base-printed` emits
+all-uppercase regardless of input (`wife` -> `WIFE`, `Gerdina` -> `GERDINA`), so
+case-insensitive CER is actually slightly better than base-handwritten (`0.397` vs `0.419`).
+But the false-positive rate on blank cells is **unchanged at 14/14** -- identical to
+base-handwritten. That's the more important number: the hallucination problem (TrOCR always
+generating *something*, with no way to emit "nothing here") looks like a property of TrOCR's
+autoregressive decoding in general, not something tied to the handwritten-vs-printed training
+data. Swapping the checkpoint doesn't fix the issue that motivated this whole investigation.
+
+Conclusion: no further TrOCR checkpoint swaps planned. Kraken remains the recommended
+default for typed/printed content. Decision on further engines (docTR, PaddleOCR directly,
+or a Dutch-historical-handwriting-specific model for the unmeasured handwriting side) is
+deferred to the next explicit step -- Loghi was considered and ruled out early (no macOS
+support, and this project runs on Apple Silicon).
+
+**Handwriting-side candidate survey (2026-09-16, parked, not yet integrated or tested):**
+Searched Hugging Face for handwriting-capable local model candidates. Archive-specific TrOCR
+fine-tunes exist (`Kansallisarkisto/multicentury-htr-model`, 16th-20th century European
+handwriting; `Riksarkivet/trocr-base-handwritten-hist-swe-2`, Swedish) -- same architecture
+as the current wrapper, would be a `--model` flag swap like the printed-checkpoint test
+above. User does not trust the small-archive regional fine-tunes (Swedish/Nordic-specific
+training) as a candidate and ruled them out without further evaluation.
+
+Chosen candidate to evaluate next: **`reducto/RolmOCR`** -- a Qwen2.5-VL-7B fine-tune for
+OCR (Apache 2.0), marketed specifically for handwritten and slanted text. Quantized GGUF
+builds exist (`mradermacher/RolmOCR-GGUF`, `Mungert/RolmOCR-GGUF`), so it's runnable locally
+on Apple Silicon without a GPU cloud -- but unlike the TrOCR-family swaps, this needs a new
+integration (vLLM or a GGUF runner), not a flag change, and 7B is a much heavier local
+footprint than Kraken or TrOCR. General caveat surfaced during the survey: multiple 2026
+write-ups on open-source OCR VLMs call handwriting the weakest area across the category as a
+whole (GOT-OCR 2.0, dots.ocr, Granite-Docling explicitly don't handle it well) -- RolmOCR
+claims to be an exception, worth verifying against the Kraken baseline rather than assuming.
+Not yet integrated or run; still parked pending an explicit go-ahead.
+
+**RolmOCR integration scope (2026-09-16, planning only, nothing run):**
+
+Two findings change this from "swap a flag" to a real integration:
+
+1. **Runtime:** RolmOCR's own docs assume `vllm serve reducto/RolmOCR` -- vLLM's GPU
+   backend is CUDA-oriented and does not run well (if at all) on Apple Silicon, so that
+   path is out for this project. The realistic local runtime is
+   [`mlx-vlm`](https://github.com/Blaizzy/mlx-vlm) (Apple's own MLX framework, confirmed
+   Qwen2.5-VL support, runs natively on Apple Silicon unified memory, no CUDA needed). No
+   pre-converted `mlx-community/RolmOCR-*` build was found during the survey -- would need
+   `mlx_vlm.convert` to quantize `reducto/RolmOCR` locally first (a documented but real
+   extra step, not instant). Fallback: the existing GGUF quantized builds
+   (`mradermacher/RolmOCR-GGUF`, `Mungert/RolmOCR-GGUF`) via `llama.cpp`, but `llama.cpp`'s
+   multimodal (`mtmd`) support for Qwen2.5-VL's specific vision tower needs verifying before
+   relying on it -- multimodal support in `llama.cpp` typically lags new VLM architectures.
+2. **Pipeline shape mismatch -- the bigger issue.** RolmOCR (like its parent `olmOCR`) is a
+   full-page/full-document OCR model: prompt-driven ("extract the text from this document"),
+   trained on whole pages, not a per-crop word/line recognizer like TrOCR/Kraken/Tesseract.
+   Feeding it the same tiny pre-cropped table cells (some as small as 23x16px) that the
+   current harness uses is out of its training distribution and unlikely to be a fair test.
+   The realistic integration point is running it on the **full aligned page or table region**
+   and parsing its free-text/markdown output back into fields -- a materially different
+   pipeline shape than "swap the model in the existing crop loop," since there's no
+   built-in per-field bounding box the way Tesseract gives one.
+
+Bounded steps for when this is greenlit (not started):
+
+1. Install `mlx-vlm`, convert or fetch a quantized `reducto/RolmOCR`, and smoke-test on 2-3
+   full *page* images (not crops) with a plain "transcribe this document" prompt -- eyeball
+   output quality and format only, no metrics yet. Confirms the runtime actually works
+   before investing further.
+2. If step 1 works, decide the output-parsing strategy: does it return something
+   structurable (e.g. respects table layout) or pure prose that would need re-matching back
+   to the 29 canonical fields -- this determines whether it can plug into the existing
+   field-geometry pipeline at all or needs its own extraction step.
+3. Only then does a CER/WER comparison make sense, and it needs new ground truth -- the
+   existing 46-crop set doesn't apply cleanly since RolmOCR isn't being run per-crop. Real
+   payoff also requires genuinely handwritten ground truth, which doesn't exist yet either
+   (see the "not yet done" note above).
+4. Decide production candidacy only after 1-3: RolmOCR is a ~7B-parameter model, a much
+   heavier and slower dependency than Kraken, which already measured well on typed content
+   at a fraction of the resource cost. It needs to clearly win on handwriting to justify the
+   extra weight.
+
+Output: `output/poc1_cer_wer_baseline.jsonl`. Both datasets registered in
+`data_manifest.toml` (`poc1_content_type_tags`, `poc1_cer_wer_baseline`).
+
+**Not yet done:** this baseline is typewritten-content-only, drawn from 3 source scans that
+all turned out to be typed. No genuinely handwritten crop has been through the same rigorous
+CER/WER measurement -- whether handwriting recognition is as troubled as the raw
+cross-engine-disagreement numbers suggested is still unmeasured. The ground truth also
+needs independent human review before it's trustworthy enough to gate a model choice or
+feed training.
+
+### Parked: source-image resolution varies per dossier, not evaluated yet
+
+While investigating this thread, checked `/Volumes/2tb disk/data/emigratie/NAMA-dossiers/
+NAMA_digitised/` (853 original per-dossier PDFs) against the corpus's current source,
+`source_pdf_pages_png` (`/Volumes/2tb disk/data/emigratie/NAMA-dossiers/
+nama_harvested_202501/a2478/pdf_pages_png/`, registered in `data_manifest.toml`). Confirmed
+`pdf_pages_png` *is* the current ground-truth source (uniformly `1240x1755` PNG across every
+dossier checked, generated once in a January 2025 bulk harvest) -- not a separate,
+higher-quality alternative. The original PDFs it was generated from vary a lot in native
+resolution per dossier (checked via `pdfimages -list`, no re-render needed): Boesten
+`2487x3503` (~301dpi) and De Niet-W `2820x4054` (~347dpi) are well above the harvested
+`1240x1755`; Hooyer (~135dpi) and Arnts (~171dpi) are actually *below* it; Jansen and
+Appeldoorn are roughly comparable. So the uniform harvest resolution was a blind choice
+against a corpus that didn't have uniform source quality -- some dossiers lost real detail,
+others didn't gain anything by being downscaled.
+
+This is not a free fix if pursued: every reviewed `bbox_px` in `data/templates/*.json` is
+defined in `1240x1755` master-canvas coordinate space (Model 56 canonical, Model 51
+baseline, POC2's consensus boxes). Re-harvesting at native resolution per dossier would
+need geometry rescaling, not just a source swap. Deliberately not scoped further until
+there's a reason to -- e.g. if the CER/WER baseline above, once it covers real handwritten
+content, shows recognition errors that plausibly trace back to source resolution rather
+than model/task mismatch or crop-segmentation bugs.
+
 ## Context & Doel
 
 Een 100% lokale, AVG-compliant pijplijn op macOS (Apple Silicon/MPS) voor het

@@ -203,12 +203,26 @@ phase = "semi"
 description = "POC2 Step 3: per-field median printed_question_bbox voted from accepted Step 2 OCR-to-field matches across the 3 confirmed Model 51 scans, candidate geometry for Step 3 (master_template_builder.md) human review"
 parent = "tesseract_field_matches"
 
+[datasets.poc1_content_type_tags]
+tier = "scratch"
+path = "poc1_content_type_tags.jsonl"
+phase = "semi"
+description = "Retag of the POC1 106-crop dependants-table benchmark by content type (typed vs blank/border-artifact) using an inset dark-pixel-fraction metric; all 3 source scans are confirmed typewritten forms by direct visual review, so no crop in this set is genuinely handwritten"
+parent = "ground_truth_images"
+
 [datasets.tesseract_baseline_comparison]
 tier = "scratch"
 path = "tesseract_baseline_comparison.jsonl"
 phase = "semi"
 description = "POC2 Step 4: per-field distance between the Step 3 Tesseract consensus and the existing data/templates/form_d1_model_51.json baseline, flagged where the baseline's own voting sources include confirmed-Model-56 scans"
 parent = "tesseract_field_geometry_consensus"
+
+[datasets.poc1_cer_wer_baseline]
+tier = "scratch"
+path = "poc1_cer_wer_baseline.jsonl"
+phase = "semi"
+description = "Per-crop CER/WER (content crops) and false-positive-on-blank rate (blank/illegible crops) for TrOCR, Kraken, and Tesseract, measured against a single-pass visual ground-truth transcription of POC1's 46 typed dependants-table crops; not independently human-reviewed"
+parent = "poc1_content_type_tags"
 
 [datasets.form_variant_classification]
 tier = "scratch"
